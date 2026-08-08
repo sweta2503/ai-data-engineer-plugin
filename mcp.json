@@ -1,0 +1,40 @@
+{
+  "servers": {
+    "job-telemetry": {
+      "type": "stdio",
+      "command": "python3",
+      "args": ["mcp-servers/job-telemetry/server.py"],
+      "env": {
+        "JOB_DB_PATH": "${JOB_DB_PATH:-./pipeline/job_runs.db}"
+      }
+    },
+    "github": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-github"],
+      "env": {
+        "GITHUB_PERSONAL_ACCESS_TOKEN": "${GITHUB_TOKEN}"
+      }
+    },
+    "sql-metadata": {
+      "type": "stdio",
+      "command": "python3",
+      "args": ["mcp-servers/sql-metadata/server.py"],
+      "env": {
+        "DB_HOST": "${DB_HOST:-127.0.0.1}",
+        "DB_PORT": "${DB_PORT:-5433}",
+        "DB_NAME": "${DB_NAME:-pipeline_db}",
+        "DB_USER": "${DB_USER:-pipeline_user}",
+        "DB_PASSWORD": "${DB_PASSWORD:-pipeline_pass}"
+      }
+    },
+    "observability": {
+      "type": "stdio",
+      "command": "python3",
+      "args": ["mcp-servers/observability/server.py"],
+      "env": {
+        "LOG_DIR": "${LOG_DIR:-./pipeline/logs}"
+      }
+    }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "description": "Claude Code native plugin adapter — reuses the same SKILL.md files and MCP server implementations from the portable core. Only this wrapper differs from the Agent Plugins 1.0 format.",
+  "mcpServers": {
+    "job-telemetry": {
+      "command": "python3",
+      "args": ["mcp-servers/job-telemetry/server.py"],
+      "env": {
+        "JOB_DB_PATH": "${JOB_DB_PATH}"
+      }
+    },
+    "github": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-github"],
+      "env": {
+        "GITHUB_PERSONAL_ACCESS_TOKEN": "${GITHUB_TOKEN}"
+      }
+    },
+    "sql-metadata": {
+      "command": "python3",
+      "args": ["mcp-servers/sql-metadata/server.py"],
+      "env": {
+        "DB_HOST": "${DB_HOST}",
+        "DB_PORT": "${DB_PORT}",
+        "DB_NAME": "${DB_NAME}",
+        "DB_USER": "${DB_USER}",
+        "DB_PASSWORD": "${DB_PASSWORD}"
+      }
+    },
+    "observability": {
+      "command": "python3",
+      "args": ["mcp-servers/observability/server.py"],
+      "env": {
+        "LOG_DIR": "${LOG_DIR}"
+      }
+    }
+  }
+}
