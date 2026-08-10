@@ -4,3 +4,4 @@ __pycache__/
 .env
 pipeline/job_runs.db
 pipeline/logs/
+.env
