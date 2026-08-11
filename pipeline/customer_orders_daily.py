@@ -46,7 +46,7 @@ DB_CONFIG = {
 
 JOB_DB_PATH = os.getenv("JOB_DB_PATH", str(Path(__file__).parent / "job_runs.db"))
 PIPELINE_NAME = "customer_orders_daily"
-RUN_DATE = date.today()
+RUN_DATE = date.fromisoformat(os.getenv("RUN_DATE", str(date.today())))
 
 
 def get_pg_conn():
