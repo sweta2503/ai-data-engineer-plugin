@@ -110,8 +110,7 @@ def transform(rows):
     log.info(f"[TRANSFORM] Applying transformations to {len(rows)} rows")
     transformed = []
     for row in rows:
-        # format customer_id to match CRM display format
-        customer_id = f"CUST-{row['customer_id']}"
+        customer_id = int(row["customer_id"])
 
         order_total = float(row["quantity"]) * float(row["unit_price"])
         transformed.append({
