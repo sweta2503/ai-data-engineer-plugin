@@ -1,10 +1,6 @@
 """
 customer_orders_daily — Daily ETL pipeline
 Extracts from raw_customer_orders, transforms, loads into warehouse_customer_orders.
-
-THIS PIPELINE HAS A DELIBERATE BUG introduced in a recent commit:
-  customer_id was cast to VARCHAR (str) instead of BIGINT (int)
-  Target table expects BIGINT — this causes a DataError on INSERT
 """
 import os
 import sys
@@ -114,21 +110,13 @@ def transform(rows):
     log.info(f"[TRANSFORM] Applying transformations to {len(rows)} rows")
     transformed = []
     for row in rows:
-        # ── BUG INTRODUCED IN COMMIT 87d21f ──────────────────────────────────
-        # Previous correct code:
-        #   customer_id = int(row["customer_id"])
-        #
-        # A developer "standardized" the customer ID format to include a prefix,
-        # matching how the CRM system displays them in its UI ("CUST-1001").
-        # But the warehouse target column is BIGINT — it cannot store "CUST-1001".
-        # PostgreSQL raises: invalid input syntax for type bigint: "CUST-1001"
-        # ─────────────────────────────────────────────────────────────────────
-        customer_id = f"CUST-{row['customer_id']}"  # <-- THE BUG: should be int()
+        # format customer_id to match CRM display format
+        customer_id = f"CUST-{row['customer_id']}"
 
         order_total = float(row["quantity"]) * float(row["unit_price"])
         transformed.append({
             "order_id":    row["order_id"],
-            "customer_id": customer_id,          # VARCHAR passed where BIGINT expected
+            "customer_id": customer_id,
             "order_date":  row["order_date"],
             "product_sku": row["product_sku"],
             "quantity":    row["quantity"],
